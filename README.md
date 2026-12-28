@@ -1,12 +1,30 @@
-# Wohnungsfinder Dortmund
+# Dortmund Home Finder: 3D City Map and Walk-Through Houses
+
+A home finder for a property developer: an interactive 3D map of all of Dortmund built from OpenStreetMap (every street and about 379,000 buildings) with six fictional new-build projects, linked to scroll-driven pages that walk you through each available house. Everything is drawn with three.js, and patterns such as brick bonds, herringbone and terrazzo are computed in shaders instead of loaded as images.
+
+**[Live demo](https://seofessionals-3js.github.io/threejs-demo-7/)** · [Version 2](https://seofessionals-3js.github.io/threejs-demo-7/v2/)
+
+![Tilted 3D map of Dortmund with grey buildings, a lake and the pinned new-build project Seehöfe near its shore](docs/preview.jpg)
+
+**Tech:** three.js 0.160.1 and fonts bundled in the repo (no CDN), vanilla JavaScript ES modules with an import map, no build step, custom GLSL patched into the standard material, a Web Worker for the map tiles, Python scripts that turn OpenStreetMap data into gzip-compressed binary tiles.
+
+**Highlights**
+- Two levels of detail for the map: one overview file with all buildings merged into blocks, plus 42 tiles with every single building that load only near the view; a Web Worker unpacks them and builds roofs and walls off the main thread.
+- One lighting setup for every room and one shader per material type (differences are uniforms), all compiled behind the loading screen; in the documented software-renderer measurement, shader programs went from 119 to 22 and point lights from 18 to 0.
+- Robust on mobile GPUs: own replacements for `pow` and `smoothstep`, because `pow(0, 1.5)` returns no number on some mobile chips; device tiers set resolution and shadows, and the page restarts in the lightest tier after a WebGL context loss.
+- Twenty available houses, each with its own floor plan (four base types in five variants) and fit-out, an exposé with a financing estimate and an enquiry form that sends nothing (it is a demo).
+
+Built with AI-assisted coding (Claude Code). The detailed notes below are in German.
+
+---
+
+## Ausführliche Beschreibung (Deutsch)
 
 Ein Wohnungsfinder in three.js, wie ihn ein Bauunternehmen oder Bauträger für seine Neubauprojekte einsetzen kann. Zwei Teile, die zusammengehören: die **Karte** von ganz Dortmund mit sechs erfundenen Neubauprojekten, und die **Häuser** dieser Projekte. Die Karte zeigt, wo ein Projekt liegt, was frei ist und wie weit der Bau ist; „Häuser ansehen“ führt zu seinen Häusern, und von jeder Häuserseite führt „Zur Karte“ zurück.
 
-[**Live ansehen**](https://seofessionals-3js.github.io/threejs-demo-7/) · [**Die Karte im Einzelnen**](dortmund/README.md) · [**Startprompt**](PROMPT.md)
+[**Live ansehen**](https://seofessionals-3js.github.io/threejs-demo-7/) · [**Die Karte im Einzelnen**](dortmund/README.md)
 
 > **Version 2** mit fotografierten Oberflächen und Möbelmodellen liegt im Ordner [`v2/`](v2/) ([live](https://seofessionals-3js.github.io/threejs-demo-7/v2/), [was neu ist](v2/VERSION-2.md)). Die Seiten hier sind Version 1 und unverändert.
-
-Das ist ein eigenes Projekt. Das Repository heißt nur noch `threejs-demo-7`, damit seine Adressen gültig bleiben: **an den Adressen der Seiten ändert sich nichts.** Alle Seiten sprechen einander relativ an, das Projekt läuft also unter jedem Namen und jeder Adresse.
 
 ## Die Seiten
 

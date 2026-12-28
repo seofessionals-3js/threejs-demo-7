@@ -2,11 +2,9 @@
 
 Ein Wohnungsfinder in three.js, wie ihn ein Bauunternehmen oder Bauträger für seine Neubauprojekte einsetzen kann. Zwei Teile, die zusammengehören: die **Karte** von ganz Dortmund mit sechs erfundenen Neubauprojekten, und die **Häuser** dieser Projekte. Die Karte zeigt, wo ein Projekt liegt, was frei ist und wie weit der Bau ist; „Häuser ansehen“ führt zu seinen Häusern, und von jeder Häuserseite führt „Zur Karte“ zurück.
 
-[**Live ansehen**](https://seofessionals-3js.github.io/threejs-demo-7/v2/) · [**Die Karte im Einzelnen**](dortmund/README.md) · [**Startprompt**](PROMPT.md)
+[**Live ansehen**](https://seofessionals-3js.github.io/threejs-demo-7/v2/) · [**Die Karte im Einzelnen**](dortmund/README.md)
 
 > **Das ist Version 2**: fotografierte Oberflächen, Möbelmodelle, Draco und KTX2. Sie liegt vollständig in diesem Ordner (`v2/`). Was sich gegenüber Version 1 geändert hat, steht in [`VERSION-2.md`](VERSION-2.md). Version 1 liegt eine Ebene höher und ist unverändert.
-
-Das ist ein eigenes Projekt. Das Repository heißt nur noch `threejs-demo-7`, damit seine Adressen gültig bleiben: **an den Adressen der Seiten ändert sich nichts.** Alle Seiten sprechen einander relativ an, das Projekt läuft also unter jedem Namen und jeder Adresse.
 
 ## Die Seiten
 
